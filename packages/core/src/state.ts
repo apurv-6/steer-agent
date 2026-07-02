@@ -98,6 +98,13 @@ export function createNewTask(taskId: string, mode: Mode): TaskState {
       idle: { status: "done" },
       context: { status: "active", startedAt: new Date().toISOString() },
     },
+    // Deep-copy arrays to prevent mutation of INITIAL_STATE across calls
+    sourcesUsed: [],
+    files: [],
+    hookResults: [],
+    planSteps: [],
+    learningNotes: [],
+    context: {},
     resumable: true,
   };
 }

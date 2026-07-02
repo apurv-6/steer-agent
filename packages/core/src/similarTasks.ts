@@ -53,13 +53,14 @@ export function findSimilarTasks(
     if (entry.mode === mode) score += 2;
 
     // Same files: 5x per matching file
-    const entryFiles = new Set(entry.files ?? []);
+    // history.jsonl stores files as a count (number), not an array — guard against that
+    const entryFiles = new Set(Array.isArray(entry.files) ? entry.files : []);
     for (const f of fileSet) {
       if (entryFiles.has(f)) score += 5;
     }
 
     // Same module (derived from file paths): 3x
-    const entryModules = new Set(entry.modules ?? []);
+    const entryModules = new Set(Array.isArray(entry.modules) ? entry.modules : []);
     const taskModules = deriveModules(files);
     for (const m of taskModules) {
       if (entryModules.has(m)) score += 3;
@@ -75,7 +76,7 @@ export function findSimilarTasks(
       taskId: entry.taskId,
       mode: entry.mode,
       goal: entry.goal ?? "",
-      files: entry.files ?? [],
+      files: Array.isArray(entry.files) ? entry.files : [],
       score,
       resolution: entry.resolution,
       learnings: entry.learnings,
